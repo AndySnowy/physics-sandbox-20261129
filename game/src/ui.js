@@ -102,6 +102,11 @@ export class UI {
     this.scoreEl.textContent = String(this.world.score);
     if (this.world.mode === 'tower') {
       this.goalEl.textContent = `Tower — height ${this.world.towerHeight()} (best ${this.world.best})`;
+    } else if (this.world.mode === 'bridge' && this.world.bridgeDone) {
+      // Keep the win visible after the banner fades.
+      this.goalEl.textContent = `Bridge held — ball crossed! (+${CHALLENGES.bridge.reward})`;
+    } else if (this.world.mode === 'vehicle' && this.world.vehicleDone) {
+      this.goalEl.textContent = `Finished — machine crossed the flag! (+${CHALLENGES.vehicle.reward})`;
     }
   }
 }

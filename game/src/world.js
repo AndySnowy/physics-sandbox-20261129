@@ -61,6 +61,10 @@ export class World {
     this.score = 0;
     this.best = 0;
     this.banner = null;
+    // Clearing the world resets goal completion too, so the HUD
+    // never shows a stale "held/finished" line on a fresh build.
+    this.bridgeDone = false;
+    this.vehicleDone = false;
   }
 
   addPart(part) {
