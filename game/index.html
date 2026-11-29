@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tumbleworks — Physics Sandbox</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #0c1220; height: 100%; overflow: hidden;
+    font-family: "Segoe UI", system-ui, sans-serif; color: #e8eefc; }
+  #stage { position: relative; width: 1280px; height: 720px; margin: 0 auto; }
+  canvas { display: block; width: 1280px; height: 720px; background: #79a8d8;
+    cursor: crosshair; border-radius: 6px; }
+  #hud { position: absolute; top: 10px; left: 12px; right: 12px; display: flex;
+    justify-content: space-between; align-items: flex-start; pointer-events: none; }
+  #hud .title { font-size: 22px; font-weight: 800; letter-spacing: 1px;
+    text-shadow: 0 2px 6px rgba(0,0,0,.55); }
+  #hud .title small { display: block; font-size: 11px; font-weight: 600;
+    letter-spacing: 2px; color: #ffd76a; }
+  #hud .scorebox { background: rgba(10,16,32,.72); border: 1px solid rgba(255,255,255,.25);
+    border-radius: 8px; padding: 6px 12px; text-align: right; min-width: 170px; }
+  #hud .scorebox .score { font-size: 20px; font-weight: 800; color: #ffd76a; }
+  #hud .scorebox .goal { font-size: 11px; color: #cfe0ff; }
+  #challenges { position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 6px; pointer-events: auto; }
+  .chip { background: rgba(10,16,32,.72); color: #dfe8ff; border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 700;
+    cursor: pointer; }
+  .chip.active { background: #ffd76a; color: #241a00; border-color: #ffd76a; }
+  #toolbar { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%);
+    display: flex; gap: 5px; background: rgba(10,16,32,.82); border: 1px solid rgba(255,255,255,.28);
+    border-radius: 10px; padding: 7px 8px; pointer-events: auto; flex-wrap: wrap;
+    justify-content: center; max-width: 1240px; }
+  .tool { background: #1c2942; color: #e8eefc; border: 1px solid #3a4a6b;
+    border-radius: 7px; padding: 7px 10px; font-size: 12px; font-weight: 700;
+    cursor: pointer; white-space: nowrap; }
+  .tool:hover { background: #2a3a5c; }
+  .tool.active { background: #ffd76a; color: #241a00; border-color: #ffd76a; }
+  .tool.sep { width: 1px; background: #3a4a6b; border: none; padding: 0; cursor: default; }
+  #banner { position: absolute; top: 38%; left: 0; right: 0; text-align: center;
+    font-size: 40px; font-weight: 900; color: #ffd76a;
+    text-shadow: 0 3px 0 #7a4d00, 0 6px 18px rgba(0,0,0,.6);
+    opacity: 0; transition: opacity .25s; pointer-events: none; }
+  #banner.show { opacity: 1; }
+  #banner small { display: block; font-size: 16px; color: #fff; }
+  #help { position: absolute; top: 64px; left: 50%; transform: translateX(-50%);
+    width: 560px; background: rgba(8,12,24,.94); border: 1px solid #3a4a6b;
+    border-radius: 12px; padding: 18px 22px; font-size: 13px; line-height: 1.7;
+    display: none; pointer-events: auto; }
+  #help.show { display: block; }
+  #help h2 { font-size: 16px; margin-bottom: 8px; color: #ffd76a; }
+  #help b { color: #ffd76a; }
+  #fps { position: absolute; right: 12px; bottom: 64px; font-size: 11px;
+    color: rgba(255,255,255,.75); text-shadow: 0 1px 3px rgba(0,0,0,.6); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="720"></canvas>
+  <div id="hud">
+    <div class="title">TUMBLEWORKS<small>PHYSICS SANDBOX</small></div>
+    <div id="challenges"></div>
+    <div class="scorebox">
+      <div class="score">SCORE <span id="score">0</span></div>
+      <div class="goal" id="goal">Free play — build anything</div>
+    </div>
+  </div>
+  <div id="banner"></div>
+  <div id="help">
+    <h2>How to play</h2>
+    <p><b>Build:</b> pick a part in the toolbar, then click-drag on the canvas to place it.
+    Beams snap to nearby joints. Press <b>R</b> to rotate the ghost, <b>1–8</b> to pick a part.</p>
+    <p><b>Simulate:</b> physics runs live. Beams glow yellow then red as they strain, and snap
+    when overloaded. <b>Space</b> pauses, <b>G</b> toggles gravity, <b>C</b> clears the world.</p>
+    <p><b>Challenges:</b> Bridge — span the gap and roll a ball across. Tower — build as tall as
+    you can before it falls. Vehicle — build a wheeled machine and drive it past the flag.</p>
+    <p><b>Tools:</b> Select moves parts, Delete removes them, Hammer smashes joints.
+    Press <b>H</b> to close this help.</p>
+  </div>
+  <div id="toolbar"></div>
+  <div id="fps"></div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
